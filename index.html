@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>www.cinematch.com</title>
+    <style>
+        /* --- SIMPLE DARK THEME (CINEMATCH) --- */
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #141414; /* Pure Dark Background */
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+/* --- LANDING PAGE --- */
+#landing-page {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Basic background with a dark tint */
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&q=80&w=2070');
+    background-size: cover;
+    background-position: center;
+    text-align: center;
+}
+
+.landing-logo {
+    font-size: 60px;
+    font-weight: bold;
+    color: #E50914; /* Netflix Red */
+    margin: 0;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+}
+
+.landing-content p {
+    font-size: 18px;
+    margin: 10px 0 30px 0;
+    color: #cccccc;
+}
+
+.poster-preview img {
+    width: 100px;
+    height: 150px;
+    margin: 5px;
+    border-radius: 4px;
+    border: 1px solid #333;
+}
+
+/* ENTER BUTTON - Simple Glow */
+.enter-btn {
+    padding: 15px 40px;
+    font-size: 18px;
+    font-weight: bold;
+    color: white;
+    background-color: #E50914;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.enter-btn:hover {
+    background-color: #ff1e26;
+    /* Basic Glow Effect */
+    box-shadow: 0 0 15px #E50914; 
+    transform: scale(1.05);
+}
+
+/* --- MAIN DASHBOARD --- */
+h1 {
+    color: #E50914;
+    text-align: center;
+    padding: 20px;
+    margin: 0;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+nav button {
+    background: #222;
+    border: 1px solid #444;
+    padding: 10px 20px;
+    margin: 0 5px;
+    color: white;
+    cursor: pointer;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+nav button:hover {
+    background: #E50914;
+    border-color: #E50914;
+}
+
+/* --- SECTIONS --- */
+.section { 
+    display: none; 
+    padding: 0 5%; 
+}
+
+.active { 
+    display: block; 
+}
+
+.card {
+    background: #1f1f1f; /* Solid dark grey card */
+    width: 90%;
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/* --- CONTROLS --- */
+select, input {
+    padding: 10px;
+    background: #333;
+    color: white;
+    border: 1px solid #555;
+    margin-bottom: 10px;
+    border-radius: 5px;
+}
+
+.action-btn {
+    padding: 10px 20px;
+    background-color: #E50914;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.action-btn:hover {
+    filter: brightness(1.2);
+}
+
+#result {
+    margin: 20px 0;
+    font-size: 20px;
+    color: #ffffff;
+    border-left: 5px solid #E50914;
+    padding-left: 15px;
+}
+
+/* --- MOVIE GRID --- */
+.grid {
+    display: flex;
+    flex-wrap: wrap; 
+    gap: 15px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.movie-card {
+    width: 160px;
+    position: relative;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.movie-card img {
+    width: 100%;
+    height: 230px;
+    border-radius: 4px;
+    object-fit: cover;
+}
+
+/* SIMPLE HOVER EFFECT */
+.movie-card:hover {
+    transform: scale(1.08);
+    /* Subtle Red Glow */
+    box-shadow: 0 5px 15px rgba(229, 9, 20, 0.5); 
+}
+
+.movie-info {
+    text-align: center;
+    padding-top: 8px;
+    font-size: 14px;
+    color: #eee;
+}
+
+/* --- FILM LIST --- */
+.film {
+    background: #222;
+    padding: 15px;
+    margin-top: 10px;
+    border-radius: 8px;
+    border-left: 5px solid #E50914;
+}
+
+.film a {
+    color: #E50914;
+    text-decoration: none;
+    font-weight: bold;
+}
+    </style>
+</head>
+<body>
+
+    <!--LANDING PAGE-->
+    <div id="landing-page">
+        <div class="landing-content">
+            <h1 class="landing-logo"><b>CineMatch </b></h1>
+            <h3>Stop scrolling , Start watching !</h3>
+            <marquee behaviour="scroll" direction="left" scrollamount="10" loop="-1">
+            <div class="poster-preview">
+                <img src="https://m.media-amazon.com/images/I/610j4tHimAL._AC_UF894,1000_QL80_.jpg" alt="Poster">
+                <img src="https://m.media-amazon.com/images/I/5151N2hUPiL._AC_UF894,1000_QL80_.jpg" alt="Poster">
+                <img src="https://m.media-amazon.com/images/I/81PWMxF68YL._AC_UF894,1000_QL80_.jpg" alt="Poster">
+                <img src="https://www.tallengestore.com/cdn/shop/products/3_Idiots_35dfe421-8426-4556-b410-c033ccedd460.jpg?v=1582192744" alt="Poster">
+                <img src="https://image.tmdb.org/t/p/original/j7oAGsUPWlrUxiGmqs6nugLb1BT.jpg" alt="Poster">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ00FspYWsUMjTad7bF-iQloRa2BI-d5DHtKg&s" alt="Poster">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgiE2mJhigHPt1gO5RrHF6TANRNTIFLbGNFA&s" alt="Poster">
+                <img src="https://m.media-amazon.com/images/M/MV5BMjAxMzY3NjcxNF5BMl5BanBnXkFtZTcwNTI5OTM0Mw@@._V1_FMjpg_UX1000_.jpg" alt="Poster">
+                <img src="https://m.media-amazon.com/images/M/MV5BN2FjNWExYzEtY2YzOC00YjNlLTllMTQtNmIwM2Q1YzBhOWM1XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="Poster">
+                <img src="https://mir-s3-cdn-cf.behance.net/project_modules/hd_webp/b5223929611747.55faffbc773c8.jpg" alt="Poster">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMZCBafplzqMvF5dcEDch4tfyV5b3BdZHqvQ&s" alt="Poster">
+                <img src="https://m.media-amazon.com/images/M/MV5BNTU5NjYyYTgtZGQ3My00MzRhLThjNGYtZmVjN2JjYjhkMjhhXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="Poster">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXofzH5zIAv70CLcoMTA_mtb2WuuGOcauMAA&s" alt="Poster">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-FvssgKz4_OAODkaKK2n5Fj4n_Xr_GbkODA&s" alt="Poster">
+                <img src="https://m.media-amazon.com/images/M/MV5BZTczMDQ0N2EtMTY4NS00ODJhLTk4MzQtOGJmZGRmY2M4MWQwXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="Poster">
+                <img src="https://m.media-amazon.com/images/I/611JgDfdb7L._AC_UF894,1000_QL80_.jpg" alt="Poster">
+            </div>
+            </marquee>
+            <button class="enter-btn" onclick="enterSite()">DIVE IN 🎬</button>
+        </div>
+    </div>
+
+    <!--MAIN-->
+    <div id="main-app" style="display: none;">
+        <h1><b>CineMatch 🎬</b></h1>
+
+        <nav>
+            <button >🎯 Movie Picker</button>
+        </nav>
+
+        <div id="picker" class="section active">
+            <div class="card">
+                <select id="language">
+                    <option value="all">All Languages</option>
+                    <option value="hindi">Hindi</option>
+                    <option value="english">English</option>
+                </select>
+                <br>
+                <button class="action-btn" onclick="suggestMovie('happy')">😊 Happy</button>
+                <button class="action-btn" onclick="suggestMovie('thriller')">😱 Thriller</button>
+                <button class="action-btn" onclick="suggestMovie('emotional')">😢 Emotional</button>
+                <button class="action-btn" onclick="randomMovie()">🎲 Random</button>
+
+                <div id="result">Pick your vibe 🎭</div>
+                <div class="grid" id="movieGrid"></div>
+            </div>
+        </div>
+    </div>
+
+    <script >
+        /* LANDING PAGE LOGIC */
+function enterSite() {
+    document.getElementById('landing-page').style.display = 'none';
+    document.getElementById('main-app').style.display = 'block';
+}
+
+
+/* MOVIES WITH POSTERS */
+const movies = [
+    {
+        name: "3 Idiots",
+        mood: "happy",
+        lang: "hindi",
+        img: "https://www.tallengestore.com/cdn/shop/products/3_Idiots_35dfe421-8426-4556-b410-c033ccedd460.jpg?v=1582192744",
+        href : "https://www.imdb.com/title/tt1187043/"
+    },
+    {
+        name: "ZNMD",
+        mood: "happy",
+        lang: "hindi",
+        img: "https://m.media-amazon.com/images/I/81PWMxF68YL._AC_UF894,1000_QL80_.jpg",
+        href : "https://www.imdb.com/title/tt1562872/"
+    },
+    {
+        name: "The Intern",
+        mood: "happy",
+        lang: "english",
+        img: "https://image.tmdb.org/t/p/original/j7oAGsUPWlrUxiGmqs6nugLb1BT.jpg",
+        href : "https://www.imdb.com/title/tt2361509/"
+
+    },
+    {
+        name: "Forrest Gump",
+        mood: "happy",
+        lang: "english",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ00FspYWsUMjTad7bF-iQloRa2BI-d5DHtKg&s",
+        href : "https://www.imdb.com/title/tt0109830/"
+    },
+    {
+        name: "Chef",
+        mood: "happy",
+        lang: "english",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgiE2mJhigHPt1gO5RrHF6TANRNTIFLbGNFA&s",
+        href : "https://www.imdb.com/title/tt2883512/"
+
+    },    
+    {
+        name: "Inception",
+        mood: "thriller",
+        lang: "english",
+        img: "https://m.media-amazon.com/images/M/MV5BMjAxMzY3NjcxNF5BMl5BanBnXkFtZTcwNTI5OTM0Mw@@._V1_FMjpg_UX1000_.jpg",
+        href : "https://www.imdb.com/title/tt1375666/"
+    },
+    {
+        name: "Shutter Island",
+        mood: "thriller",
+        lang: "english",
+        img: "https://m.media-amazon.com/images/M/MV5BN2FjNWExYzEtY2YzOC00YjNlLTllMTQtNmIwM2Q1YzBhOWM1XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+        href : "https://www.imdb.com/title/tt1130884/"
+    },
+    {
+        name: "The Dark Knight",
+        mood: "thriller",
+        lang: "english",
+        img: "https://m.media-amazon.com/images/I/5151N2hUPiL._AC_UF894,1000_QL80_.jpg",
+        href : "https://www.imdb.com/title/tt0468569/"
+    },
+    {
+        name: "Drishyam",
+        mood: "thriller",
+        lang: "hindi",
+        img: "https://mir-s3-cdn-cf.behance.net/project_modules/hd_webp/b5223929611747.55faffbc773c8.jpg",
+        href : "https://www.imdb.com/title/tt4430212/"
+    },
+    {
+        name: "Andhadhun",
+        mood: "thriller",
+        lang: "hindi",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMZCBafplzqMvF5dcEDch4tfyV5b3BdZHqvQ&s",
+        href : "https://www.imdb.com/title/tt8108198/"
+    },
+    {
+        name: "Hachi: A Dog's Tale",
+        mood: "emotional",
+        lang: "english",
+        img: "https://m.media-amazon.com/images/M/MV5BNTU5NjYyYTgtZGQ3My00MzRhLThjNGYtZmVjN2JjYjhkMjhhXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+        href : "https://www.imdb.com/title/tt1028532/"
+    },
+    {
+        name: "Titanic",
+        mood: "emotional",
+        lang: "english",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXofzH5zIAv70CLcoMTA_mtb2WuuGOcauMAA&s",
+        href : "https://www.imdb.com/title/tt0120338/"
+    },
+    {
+        name: "The Pursuit of Happyness",
+        mood: "emotional",
+        lang: "english",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-FvssgKz4_OAODkaKK2n5Fj4n_Xr_GbkODA&s",
+        href : "https://www.imdb.com/title/tt0454921/"
+    },
+    {
+        name: "Kal Ho Naa Ho",
+        mood: "emotional",
+        lang: "hindi",
+        img: "https://m.media-amazon.com/images/M/MV5BZTczMDQ0N2EtMTY4NS00ODJhLTk4MzQtOGJmZGRmY2M4MWQwXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+        href : "https://www.imdb.com/title/tt0347304/"
+    },
+    {
+        name: "Taare Zameen Par",
+        mood: "emotional",
+        lang: "hindi",
+        img: "https://m.media-amazon.com/images/I/611JgDfdb7L._AC_UF894,1000_QL80_.jpg",
+        href : "https://www.imdb.com/title/tt0986264/"
+    }
+];
+
+/* SHOW CARDS */
+function displayMovies(list) {
+    let grid = document.getElementById("movieGrid");
+    grid.innerHTML = "";
+
+    list.forEach(m => {
+        let card = document.createElement("div");
+        card.className = "movie-card";
+
+        card.innerHTML = `
+            <a href="${m.href}"><img src="${m.img}"></a>
+            <div class="movie-info">${m.name}</div>
+        `;
+
+        card.onclick = () => {
+            document.getElementById("result").innerHTML =
+                "🎥 Watch: <b>" + m.name + "</b>";
+        };
+
+        grid.appendChild(card);
+    });
+}
+
+/* FILTER */
+function suggestMovie(mood) {
+    let lang = document.getElementById("language").value;
+
+    let filtered = movies.filter(m => 
+        m.mood === mood && (lang === "all" || m.lang === lang)
+    );
+
+    displayMovies(filtered);
+}
+
+/* RANDOM */
+function randomMovie() {
+    let random = movies[Math.floor(Math.random() * movies.length)];
+    displayMovies([random]);
+
+    document.getElementById("result").innerHTML =
+        "🎲 Random Pick: <b>" + random.name + "</b>";
+}
+
+/* LOAD DEFAULT */
+displayMovies(movies);
+    </script>
+</body>
+  </html>
